@@ -5,9 +5,9 @@ from backend.api.schemas import (
     StockRequest, MultiStockRequest, IndicatorRequest,
     CorrelationRequest, PCARequest,
 )
-from backend.services.data_fetcher import fetch_stock, fetch_multiple, search_ticker
+from backend.services.data_fetcher import fetch_stock, search_ticker
 from backend.services.data_cleaner import clean_stock_data, compute_returns, get_descriptive_stats
-from backend.services.indicators import compute_all_indicators, get_indicator_summary
+from backend.services.indicators import get_indicator_summary
 from backend.services import indicators as ind
 from backend.services.analytics import (
     correlation_matrix, covariance_matrix, pca_analysis, risk_metrics, normality_test,
@@ -93,8 +93,8 @@ def api_correlation(req: CorrelationRequest):
             risk[t] = risk_metrics(ret)
 
         return {
-            "correlation": corr.round(4).to_dict(),
-            "covariance": cov.round(6).to_dict(),
+            "correlation": {k: {k2: round(v2, 4) for k2, v2 in v.items()} for k, v in corr.to_dict().items()},
+            "covariance": {k: {k2: round(v2, 6) for k2, v2 in v.items()} for k, v in cov.to_dict().items()},
             "risk_metrics": risk,
         }
     except Exception as e:

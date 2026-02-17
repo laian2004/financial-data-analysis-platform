@@ -1,5 +1,6 @@
 """数据获取服务：从 yfinance 获取股票数据，带缓存机制"""
 
+from typing import Optional, Dict, List, Tuple
 import os
 import hashlib
 import pandas as pd
@@ -17,7 +18,7 @@ def _cache_key(ticker: str, start: str, end: str, interval: str) -> str:
 def fetch_stock(
     ticker: str,
     start: str = "2020-01-01",
-    end: str | None = None,
+    end: Optional[str] = None,
     interval: str = "1d",
     use_cache: bool = True,
 ) -> pd.DataFrame:
@@ -46,7 +47,7 @@ def fetch_stock(
     return df
 
 
-def fetch_multiple(tickers: list[str], **kwargs) -> dict[str, pd.DataFrame]:
+def fetch_multiple(tickers: List[str], **kwargs) -> Tuple[Dict[str, pd.DataFrame], Dict[str, str]]:
     """批量获取"""
     results = {}
     errors = {}
@@ -58,9 +59,8 @@ def fetch_multiple(tickers: list[str], **kwargs) -> dict[str, pd.DataFrame]:
     return results, errors
 
 
-def search_ticker(query: str) -> list[dict]:
+def search_ticker(query: str) -> List[dict]:
     """搜索股票代码"""
-    import yfinance as yf
     ticker = yf.Ticker(query)
     try:
         info = ticker.info

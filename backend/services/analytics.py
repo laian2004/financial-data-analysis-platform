@@ -1,11 +1,12 @@
 """统计分析服务：相关性分析、因子分析"""
 
+from typing import Dict
 import numpy as np
 import pandas as pd
 from scipy import stats
 
 
-def correlation_matrix(returns_dict: dict[str, pd.Series], method: str = "pearson") -> pd.DataFrame:
+def correlation_matrix(returns_dict: Dict[str, pd.Series], method: str = "pearson") -> pd.DataFrame:
     """计算多只股票收益率的相关性矩阵
 
     Args:
@@ -18,13 +19,13 @@ def correlation_matrix(returns_dict: dict[str, pd.Series], method: str = "pearso
     return df.corr(method="pearson")
 
 
-def covariance_matrix(returns_dict: dict[str, pd.Series]) -> pd.DataFrame:
+def covariance_matrix(returns_dict: Dict[str, pd.Series]) -> pd.DataFrame:
     """协方差矩阵（年化）"""
     df = pd.DataFrame(returns_dict).dropna()
     return df.cov() * 252
 
 
-def pca_analysis(returns_dict: dict[str, pd.Series], n_components: int = 3) -> dict:
+def pca_analysis(returns_dict: Dict[str, pd.Series], n_components: int = 3) -> dict:
     """PCA 主成分分析"""
     from sklearn.decomposition import PCA
     from sklearn.preprocessing import StandardScaler
@@ -43,7 +44,7 @@ def pca_analysis(returns_dict: dict[str, pd.Series], n_components: int = 3) -> d
             pca.components_.T,
             columns=[f"PC{i+1}" for i in range(pca.n_components_)],
             index=df.columns,
-        ).to_dict(),
+        ).round(4).to_dict(orient="index"),
         "components": components.tolist(),
     }
 

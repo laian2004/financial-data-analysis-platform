@@ -48,15 +48,15 @@ export default function CorrelationPanel() {
   };
 
   return (
-    <Card title="相关性分析">
-      <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
+    <Card title="相关性分析" className="panel-card">
+      <div className="panel-controls">
         <Input placeholder="股票代码（逗号分隔）" value={tickers} onChange={(e) => setTickers(e.target.value.toUpperCase())} style={{ width: 300 }} />
         <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} style={{ width: 160 }} />
         <Select value={method} onChange={setMethod} style={{ width: 120 }} options={[{ value: "pearson", label: "Pearson" }, { value: "spearman", label: "Spearman" }]} />
         <Button type="primary" onClick={handleFetch} loading={loading}>分析</Button>
       </div>
       <Spin spinning={loading}>
-        {corrData && <ReactECharts option={heatmapOption()} style={{ height: 400 }} />}
+        {corrData ? <ReactECharts option={heatmapOption()} style={{ height: 400 }} /> : <div className="panel-empty">请输入至少两只股票后点击分析</div>}
         {riskData && (
           <Descriptions bordered size="small" column={3} style={{ marginTop: 16 }} title="风险指标">
             {Object.entries(riskData).map(([t, m]) => (

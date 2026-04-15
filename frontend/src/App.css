@@ -1,0 +1,111 @@
+:root {
+  --bg-0: #f5f7fb;
+  --bg-1: #e7eef8;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-border: rgba(15, 42, 66, 0.1);
+  --text-main: #0e2438;
+  --text-sub: #3f5870;
+  --brand: #005e87;
+  --brand-soft: #89c8ff;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, #d2ebff 0%, transparent 45%),
+    radial-gradient(circle at 90% 12%, #ffeccf 0%, transparent 45%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 62%);
+}
+
+.app-content {
+  width: min(1240px, 94vw);
+  margin: 0 auto;
+  padding: 32px 0 44px;
+}
+
+.hero {
+  background: linear-gradient(130deg, rgba(2, 78, 113, 0.94), rgba(4, 50, 81, 0.95));
+  border-radius: 22px;
+  padding: 28px;
+  color: #f3f8ff;
+  box-shadow: 0 14px 32px rgba(6, 31, 55, 0.18);
+}
+
+.hero-eyebrow {
+  margin: 0;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #c8ecff;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.hero-title.ant-typography {
+  margin: 8px 0 8px !important;
+  color: #f3f8ff;
+}
+
+.hero-subtitle.ant-typography {
+  max-width: 760px;
+  margin-bottom: 14px;
+  color: #dbebff;
+}
+
+.workspace {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  padding: 18px 16px 10px;
+  backdrop-filter: blur(4px);
+}
+
+.workspace .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.workspace .ant-tabs-tab {
+  font-weight: 600;
+}
+
+.loading-wrap {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+}
+
+.panel-card {
+  border-radius: 16px;
+  border: 1px solid rgba(7, 43, 67, 0.11);
+  box-shadow: 0 8px 24px rgba(10, 38, 66, 0.08);
+}
+
+.panel-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.panel-empty {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  color: var(--text-sub);
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    width: 95vw;
+    padding-top: 20px;
+  }
+
+  .hero {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .workspace {
+    border-radius: 16px;
+  }
+}

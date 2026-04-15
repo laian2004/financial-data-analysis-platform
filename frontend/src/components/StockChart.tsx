@@ -57,8 +57,8 @@ export default function StockChart() {
   };
 
   return (
-    <Card title={`${ticker} 股票数据`}>
-      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+    <Card title={`${ticker} 股票数据`} className="panel-card">
+      <div className="panel-controls">
         <Input
           placeholder="股票代码"
           value={ticker}
@@ -77,8 +77,10 @@ export default function StockChart() {
       </div>
 
       <Spin spinning={loading}>
-        {data.length > 0 && (
+        {data.length > 0 ? (
           <ReactECharts option={chartOption} style={{ height: 400 }} />
+        ) : (
+          <div className="panel-empty">输入股票代码与时间后点击查询</div>
         )}
         {stats && (
           <Descriptions bordered size="small" column={4} style={{ marginTop: 16 }}>

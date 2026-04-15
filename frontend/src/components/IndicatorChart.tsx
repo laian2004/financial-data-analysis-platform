@@ -86,20 +86,22 @@ export default function IndicatorChart() {
   ];
 
   return (
-    <Card title="技术指标分析">
-      <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
+    <Card title="技术指标分析" className="panel-card">
+      <div className="panel-controls">
         <Input placeholder="股票代码" value={ticker} onChange={(e) => setTicker(e.target.value.toUpperCase())} style={{ width: 120 }} />
         <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} style={{ width: 160 }} />
         <Checkbox.Group options={options} value={indicators} onChange={(v) => setIndicators(v as string[])} />
         <Button type="primary" onClick={handleFetch} loading={loading}>计算</Button>
       </div>
       <Spin spinning={loading}>
-        {data.length > 0 && (
+        {data.length > 0 ? (
           <>
             <ReactECharts option={priceOption} style={{ height: 350 }} />
             {indicators.includes("rsi") && <ReactECharts option={rsiOption} style={{ height: 200 }} />}
             {indicators.includes("macd") && <ReactECharts option={macdOption} style={{ height: 200 }} />}
           </>
+        ) : (
+          <div className="panel-empty">选择指标后点击计算</div>
         )}
       </Spin>
     </Card>
